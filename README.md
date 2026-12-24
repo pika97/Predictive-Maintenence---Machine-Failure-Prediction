@@ -1,31 +1,132 @@
-The Bussiness Problem: The manufacturing company that operates hundreds of machines.
+# Predictive Maintenance: Machine Failure Prediction Using Machine Learning
 
-Machines sometimes fail unexpectedly, causing:
+## 1. Project Overview
 
-Production delays.
-Increased maintenance costs.
-Equipment downtime.
-Product quality issues.
-Potential safety risks.
-Predictive Maintenance: Machine Failure Prediction Using Machine Learning
+Unexpected equipment failures can disrupt manufacturing operations, increase maintenance costs, reduce productivity, and create potential safety risks.
 
-Project Overview
-This project focuses on developing a supervised machine learning model to predict machine failures using industrial operating data. The objective is to identify potential equipment failures based on parameters such as air temperature, process temperature, rotational speed, torque and tool wear.
+Predictive maintenance uses historical operating data and machine learning to identify patterns associated with equipment failure. This can help organisations make more informed maintenance decisions before failures occur.
 
-I chose predictive maintenance because unexpected equipment failures can lead to production downtime, increased maintenance costs and operational inefficiencies. With my background in Biomedical Engineering and experience in quality investigations, I wanted to explore how machine learning can be applied to equipment reliability, failure prediction and preventive decision-making.
+This project develops and evaluates supervised machine learning classification models using the **AI4I 2020 Predictive Maintenance Dataset**. The objective is to predict machine failures using operational parameters such as air temperature, process temperature, rotational speed, torque, and tool wear.
 
-I selected supervised learning because the AI4I 2020 dataset contains labelled historical observations, including a 'Machine Failure' target indicating whether a failure occurred (0 = No Failure, 1 = Failure). This allows a classification model to learn patterns from labelled data and predict failures in previously unseen observations.
+With a background in Biomedical Engineering and experience in quality investigations, I was interested in exploring how data-driven approaches can support equipment reliability, failure investigation, and proactive maintenance.
 
-Python Libraries and Methods Used
-- Python: Main programming language.
-- Pandas & NumPy: Data loading, exploration, cleaning and numerical operations.
-- Matplotlib: Exploratory data analysis and data visualisation.
-- Scikit-learn: Data preprocessing, feature engineering, model training and evaluation.
-- Data Cleaning: Missing-value handling, duplicate checks and outlier investigation.
-- Preprocessing: Median imputation, feature scaling using StandardScaler and categorical encoding using OneHotEncoder.
-- Data Splitting: 80% training and 20% testing.
-- Machine Learning Models: Logistic Regression and Random Forest Classifier.
-- Model Evaluation: Accuracy, Precision, Recall, F1-score, ROC-AUC, PR-AUC and Confusion Matrix.
+## 2. Business Problem
 
-Project Objective
-To build, evaluate and compare supervised classification models, identify important machine operating parameters associated with failures, and explore how predictive analytics can support proactive equipment maintenance.
+Unexpected machine failures can result in:
+
+- Production delays and operational downtime.
+- Increased repair and maintenance costs.
+- Reduced equipment availability.
+- Potential product quality issues.
+- Health and safety risks.
+
+The project explores whether historical machine operating conditions can be used to identify observations associated with failure and support proactive maintenance planning.
+
+## 3. Project Objectives
+
+- Explore and understand industrial machine operating data.
+- Investigate patterns and relationships between operating parameters and machine failures.
+- Develop and compare supervised classification models.
+- Address the challenges associated with imbalanced failure data.
+- Evaluate model performance using appropriate classification metrics.
+- Identify how predictive analytics could support equipment reliability and maintenance decisions.
+
+4. **Feature selection:** Select relevant machine operating parameters and exclude identifier and failure-mode columns to avoid data leakage.
+
+## 5. Technologies and Libraries
+
+| Technology | Application |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data loading and manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualisation |
+| Scikit-learn | Preprocessing, modelling and evaluation |
+
+## 6. Methodology
+
+The project follows a supervised machine learning workflow:
+
+1. **Data exploration:** Examine dataset structure, data types, missing values, duplicate records, and class distribution.
+2. **Preprocessing:** Apply numerical scaling and categorical encoding using `StandardScaler` and `OneHotEncoder`.
+3. **Data splitting:** Use an 80:20 stratified training and testing split.
+4. **Feature engineering:** Create additional features, including temperature difference, estimated power, and wear multiplied by torque.
+5. **Model development:** Train and compare multiple classification algorithms.
+6. **Cross-validation:** Use stratified 5-fold cross-validation to assess model performance.
+7. **Threshold optimisation:** Explore classification thresholds using the F2-score to give greater importance to identifying failures.
+8. **Final evaluation:** Assess the selected model on the held-out test dataset.
+
+## 7. Machine Learning Models
+
+The notebook evaluates the following classifiers:
+
+- Dummy Classifier – baseline comparison.
+- Logistic Regression – linear classification approach.
+- Random Forest Classifier – ensemble of decision trees.
+- HistGradientBoosting Classifier – gradient boosting approach.
+
+Class imbalance is considered during model development through appropriate model configurations and evaluation metrics.
+
+## 8. Model Evaluation
+
+The models are evaluated using:
+
+- Precision
+- Recall
+- F1-score
+- F2-score
+- ROC-AUC
+- PR-AUC (Average Precision)
+- Confusion Matrix
+- Precision-Recall Curve
+
+Particular attention is given to recall and precision-recall performance because failing to identify an actual machine failure can have significant operational consequences.
+
+
+## 9. Results and Discussion
+
+Three machine learning models were compared using precision, recall, F1-score, PR-AUC and ROC-AUC.
+
+### Final Model Comparison
+
+| Model | Threshold | Precision | Recall | F1-score | PR-AUC | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.500 | 0.1418 | 0.8235 | 0.2419 | 0.3818 | 0.9070 |
+| Random Forest | 0.500 | 0.9062 | 0.4265 | 0.5800 | 0.7720 | 0.9636 |
+| HistGradientBoosting | 0.500 | 0.9231 | 0.7059 | 0.8000 | 0.8470 | 0.9689 |
+| HistGradientBoosting (Optimised) | 0.058 | 0.6835 | 0.7941 | 0.7347 | 0.8470 | 0.9689 |
+
+### Key Findings
+
+- HistGradientBoosting achieved the strongest default-threshold performance, with an F1-score of 0.80 and ROC-AUC of 0.9689.
+- Threshold optimisation increased failure recall from 70.59% to 79.41%.
+- The optimised threshold detected 54 of 68 failures, compared with 48 using the default threshold.
+- This improvement came at the cost of additional false positives, demonstrating the trade-off between failure detection and unnecessary inspections.
+
+**Selected Model:** HistGradientBoosting, with the default threshold providing the strongest F1-score. The optimised threshold offers higher failure recall when detecting more potential failures is the priority.
+
+## 10. Key Learning Outcomes
+
+Through this project, I explored:
+
+- End-to-end supervised machine learning workflows.
+- Data exploration and preprocessing.
+- Feature engineering for industrial operating data.
+- Classification with imbalanced datasets.
+- Cross-validation and model comparison.
+- Classification threshold optimisation.
+- Evaluation of machine learning models beyond accuracy.
+
+## 11. Future Improvements.
+
+Potential extensions include:
+
+- Further investigation of model interpretability and feature importance.
+- Testing additional classification algorithms.
+- Exploring explainable AI techniques.
+- Developing a simple application for interactive failure-risk prediction.
+- Investigating how the approach could be adapted to real-world equipment monitoring data.
+
+---
+
+**Project focus:** Machine Learning | Predictive Maintenance | Classification | Industrial Data Analytics
