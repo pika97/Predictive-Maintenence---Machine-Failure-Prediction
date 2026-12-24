@@ -101,7 +101,6 @@ The models are evaluated using:
 
 Particular attention is given to recall and precision-recall performance because failing to identify an actual machine failure can have significant operational consequences.
 
-## 9. Results and Discussion
 
 ## 9. Results and Discussion
 
