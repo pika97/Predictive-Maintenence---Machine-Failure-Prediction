@@ -31,26 +31,7 @@ The project explores whether historical machine operating conditions can be used
 - Evaluate model performance using appropriate classification metrics.
 - Identify how predictive analytics could support equipment reliability and maintenance decisions.
 
-## 4. Dataset
-
-**Dataset:** AI4I 2020 Predictive Maintenance Dataset
-
-The dataset contains 10,000 observations and 14 columns, including:
-
-- Product type
-- Air temperature
-- Process temperature
-- Rotational speed
-- Torque
-- Tool wear
-- Machine failure indicator
-
-The target variable is `Machine failure`:
-
-- `0` – No failure
-- `1` – Failure
-
-The dataset is imbalanced, with approximately 3.39% of observations labelled as machine failures. Therefore, model evaluation considers precision, recall, F1-score, and precision-recall performance rather than relying on accuracy alone.
+4. **Feature selection:** Select relevant machine operating parameters and exclude identifier and failure-mode columns to avoid data leakage.
 
 ## 5. Technologies and Libraries
 
