@@ -103,9 +103,27 @@ Particular attention is given to recall and precision-recall performance because
 
 ## 9. Results and Discussion
 
-Model comparison, final test-set performance, confusion matrices, and precision-recall visualisations will be presented here after the evaluation outputs have been verified.
+## 9. Results and Discussion
 
-The analysis will consider the trade-off between identifying more potential failures and generating false alarms.
+Three machine learning models were compared using precision, recall, F1-score, PR-AUC and ROC-AUC.
+
+### Final Model Comparison
+
+| Model | Threshold | Precision | Recall | F1-score | PR-AUC | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.500 | 0.1418 | 0.8235 | 0.2419 | 0.3818 | 0.9070 |
+| Random Forest | 0.500 | 0.9062 | 0.4265 | 0.5800 | 0.7720 | 0.9636 |
+| HistGradientBoosting | 0.500 | 0.9231 | 0.7059 | 0.8000 | 0.8470 | 0.9689 |
+| HistGradientBoosting (Optimised) | 0.058 | 0.6835 | 0.7941 | 0.7347 | 0.8470 | 0.9689 |
+
+### Key Findings
+
+- HistGradientBoosting achieved the strongest default-threshold performance, with an F1-score of 0.80 and ROC-AUC of 0.9689.
+- Threshold optimisation increased failure recall from 70.59% to 79.41%.
+- The optimised threshold detected 54 of 68 failures, compared with 48 using the default threshold.
+- This improvement came at the cost of additional false positives, demonstrating the trade-off between failure detection and unnecessary inspections.
+
+**Selected Model:** HistGradientBoosting, with the default threshold providing the strongest F1-score. The optimised threshold offers higher failure recall when detecting more potential failures is the priority.
 
 ## 10. Key Learning Outcomes
 
