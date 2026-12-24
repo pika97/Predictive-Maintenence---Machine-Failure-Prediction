@@ -136,7 +136,7 @@ Through this project, I explored:
 - Classification threshold optimisation.
 - Evaluation of machine learning models beyond accuracy.
 
-## 11. Future Improvements
+## 11. Future Improvements.
 
 Potential extensions include:
 
